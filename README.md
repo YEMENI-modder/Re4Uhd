@@ -15,7 +15,7 @@ An analysis and breakdown of `bio4-106.c`, the Hex-Rays output of `bio4.exe` fro
 
 It is a reference for modders and for anyone who wants to understand how the game works. **`src/` does not build a working game**, because Hex-Rays output uses notation that no compiler accepts, such as `__usercall`.
 
-[In numbers](#in-numbers) · [What you can do](#what-you-can-do-with-it) · [Contents](#contents) · [Reading a function](#how-to-read-a-function) · [Address math](#address-math) · [Getting started](#getting-started) · [Documentation](#documentation) · [Trust](#how-far-to-trust-it) · [Questions](#questions) · [Credits](#credits)
+[In numbers](#in-numbers) · [What you can do](#what-you-can-do-with-it) · [Contents](#contents) · [Reading a function](#how-to-read-a-function) · [Address math](#address-math) · [Getting started](#getting-started) · [Documentation](#documentation) · [Trust](#how-far-to-trust-it) · [More for modders](#more-for-modders) · [Questions](#questions) · [Credits](#credits)
 
 ## In numbers
 
@@ -219,6 +219,12 @@ Despite the name of `bio4-106.c`, its code is that of 1.1.0. The two versions ar
 | `ida_apply.py` | Only with a stand-in for IDA | Not tried inside IDA |
 
 Nothing here has been fully tested in the running game. Some names are guesses. Details are in [docs/method.md](docs/method.md) and [docs/status.md](docs/status.md).
+
+## More for modders
+
+**[RE4UhdModdingHub](https://github.com/YEMENI-modder/RE4UhdModdingHub)** gathers tutorials, tools, Claude skills and 170+ ready codes for RE4 UHD in one place. Use it to learn modding and to get tools. Use this repository to see how the game works inside.
+
+**[→ Open RE4UhdModdingHub](https://github.com/YEMENI-modder/RE4UhdModdingHub)**
 
 ## Questions
 
